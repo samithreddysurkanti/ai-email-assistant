@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Dashboard{% endblock %} · AI Email Assistant</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="{{ url_for('pages.dashboard') }}">AI Email Assistant</a>
+      <nav>
+        <a href="{{ url_for('pages.dashboard') }}">Dashboard</a>
+        <a href="{{ url_for('pages.quality') }}">Quality</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    {% if demo_mode %}
+    <p class="notice warning"><strong>Demo mode:</strong> results come from simple keyword rules, not AI.</p>
+    {% endif %}
+    {% for kind, message in get_flashed_messages(with_categories=true) %}
+    <p class="notice {{ kind }}" role="status">{{ message }}</p>
+    {% endfor %}
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

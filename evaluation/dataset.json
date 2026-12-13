@@ -1,0 +1,31 @@
+[
+  {"email": "From: Ava Chen <ava@example.com>\n\nHi! Thanks for the invite to the summer skincare campaign. I'm in! Please send the contract and brief when they're ready.", "label": "interested"},
+  {"email": "From: Leo Martins <leo@example.com>\n\nHello, your fitness app challenge sounds like a great match for my audience. Happy to move forward. What do you need from me?", "label": "interested"},
+  {"email": "From: Priya Nair <priya@example.com>\n\nYes to the two-video package we discussed. The fee works for me. I can start filming on May 6.", "label": "interested"},
+  {"email": "From: Tom Becker <tom@example.com>\n\nSorry for the slow reply, I was travelling. If there is still a spot in the coffee launch you offered me, please count me in.", "label": "interested"},
+  {"email": "Hey team, I normally turn down tech sponsorships, but I really like the keyboard you proposed. Let's do it! - Sam", "label": "interested"},
+
+  {"email": "From: Nina Rossi <nina@example.com>\n\nThank you for thinking of me, but I'm going to pass on this one. Good luck with the launch!", "label": "not_interested"},
+  {"email": "From: Omar Haddad <omar@example.com>\n\nPlease remove me from your list and do not email me about campaigns again.", "label": "not_interested"},
+  {"email": "From: Grace Kim <grace@example.com>\n\nI would have loved to work with you, but I have an exclusive contract with another shoe brand this year, so I have to say no.", "label": "not_interested"},
+  {"email": "From: Jake Wilson <jake@example.com>\n\nYour offer is far below what I accept and I don't want to negotiate. Please close my file.", "label": "not_interested"},
+  {"email": "Oh great, another unpaid 'exposure' deal. Exactly what my landlord accepts. No thanks. - Dee", "label": "not_interested"},
+
+  {"email": "From: Elena Petrova <elena@example.com>\n\nBefore I decide, could you tell me what you are paying per reel for the travel campaign?", "label": "pricing_inquiry"},
+  {"email": "From: Marcus Hill <marcus@example.com>\n\nMy usual rate for a dedicated YouTube video is $2,500. Your offer was $1,800. Can you meet me in the middle?", "label": "pricing_inquiry"},
+  {"email": "From: Sofia Garcia <sofia@example.com>\n\nIs this a flat fee or commission only? If it is commission, what percentage do creators earn on each sale?", "label": "pricing_inquiry"},
+  {"email": "From: Ben Carter <ben@example.com>\n\nI manage three creators. Please share the total budget available and whether usage rights are compensated separately.", "label": "pricing_inquiry"},
+  {"email": "From: Yuki Tanaka <yuki@example.com>\n\nThe campaign sounds fun. How much does it pay, and would you cover product shipping to Japan as well?", "label": "pricing_inquiry"},
+
+  {"email": "From: Hannah Scott <hannah@example.com>\n\nI host a weekly cooking podcast with 20,000 listeners. I'd like to propose a three-episode series featuring your kitchen brand. Would you be open to a call?", "label": "collaboration_request"},
+  {"email": "From: Diego Alvarez <diego@example.com>\n\nWe haven't spoken before. I make cycling videos and have an idea for a joint giveaway with your company this autumn.", "label": "collaboration_request"},
+  {"email": "From: Chloe Dubois <chloe@example.com>\n\nHi, I'm a fashion creator from Lyon with 80,000 TikTok followers. I have used your bags for years and would love to become a brand ambassador. My media kit is attached.", "label": "collaboration_request"},
+  {"email": "From: Ravi Shah <ravi@example.com>\n\nI represent a student film festival. Could your brand sponsor our short film prize? We would feature you on all posters.", "label": "collaboration_request"},
+  {"email": "From: Mia Johansson <mia@example.com>\n\nI'm planning a charity livestream in November and think your gaming headsets would fit. Want to team up on it?", "label": "collaboration_request"},
+
+  {"email": "From: Paul Green <paul@example.com>\n\nHi, I finished uploading my campaign video yesterday. Can you confirm that you received the link?", "label": "general_inquiry"},
+  {"email": "From: Lily Adams <lily@example.com>\n\nWhich hashtags should I include in my post, and do I need to add an #ad disclosure?", "label": "general_inquiry"},
+  {"email": "From: Noah Fischer <noah@example.com>\n\nThe tracking page says my sample parcel was delivered, but nothing has arrived. Who should I contact?", "label": "general_inquiry"},
+  {"email": "From: Zara Khan <zara@example.com>\n\nI changed my email address. Please use this one for all future messages about our current project.", "label": "general_inquiry"},
+  {"email": "From: Ethan Brooks <ethan@example.com>\n\nDo you work with creators under 18? My daughter is asking and I could not find your policy online.", "label": "general_inquiry"}
+]

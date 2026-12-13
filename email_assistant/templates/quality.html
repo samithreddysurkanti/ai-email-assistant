@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Quality{% endblock %}
+{% block content %}
+<h1>Quality check</h1>
+{% if results %}
+<p class="muted">{{ results.model }} · {{ results.total }} labeled emails · {{ results.run_at[:10] }}</p>
+{% if results.is_demo %}
+<p class="notice warning">These numbers measure the demo keyword rules, not an AI model.</p>
+{% endif %}
+<div class="stats">
+  <div class="card"><strong>{{ "%.0f"|format(results.accuracy * 100) }}%</strong> Classification accuracy
+    <span class="muted">{{ results.correct }} of {{ results.total }} correct</span></div>
+  <div class="card"><strong>{{ "%.0f"|format(results.invalid_json_rate * 100) }}%</strong> Invalid JSON rate
+    <span class="muted">{{ results.invalid_responses }} of {{ results.total_responses }} AI responses</span></div>
+  <div class="card"><strong>{{ "%.0f"|format(results.human_review_rate * 100) }}%</strong> Human review rate
+    <span class="muted">{{ results.flagged }} of {{ results.total }} flagged</span></div>
+</div>
+<div class="card table-card">
+  {% if results.mistakes %}
+  <table>
+    <thead><tr><th>Misclassified email</th><th>Correct label</th><th>Predicted</th><th>Flagged?</th></tr></thead>
+    <tbody>
+      {% for m in results.mistakes %}
+      <tr><td>{{ m.email|truncate(140) }}</td><td>{{ categories[m.expected] }}</td>
+        <td>{{ categories.get(m.predicted, "No valid answer") }}</td><td>{{ "Yes" if m.flagged else "No" }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}<p class="empty">No mistakes in this run.</p>{% endif %}
+</div>
+<p class="muted">This is a small dataset, so treat the numbers as a rough guide, not a guarantee.</p>
+{% else %}
+<p class="card empty">No evaluation yet. Run <code>python -m evaluation.evaluate</code> in the terminal.</p>
+{% endif %}
+{% endblock %}

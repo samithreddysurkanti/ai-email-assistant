@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% set result = email.ai_result or {} %}
+{% set is_open = email.status in ("needs_review", "draft_ready") %}
+{% block title %}Email {{ email.id }}{% endblock %}
+{% block content %}
+<a href="{{ url_for('pages.dashboard') }}">← All emails</a>
+<div class="row-between">
+  <h1>{{ result.sender_name or result.sender_email or "Email " ~ email.id }}</h1>
+  <span class="badge {{ email.status }}">{{ statuses[email.status] }}</span>
+</div>
+
+{% if email.status in ("failed", "processing") %}
+<div class="notice error">
+  <p>{{ email.error_message or "Processing was interrupted." }} The email itself is saved.</p>
+  <form action="{{ url_for('pages.act', email_id=email.id, action='retry') }}" method="post" data-loading="Trying again…">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <button>Try again</button>
+  </form>
+</div>
+{% endif %}
+
+{% if email.review_reasons %}
+<div class="notice warning">
+  <strong>{{ "Check before approving" if is_open else "Flagged during analysis" }}</strong>
+  <ul>{% for reason in email.review_reasons %}<li>{{ reason }}</li>{% endfor %}</ul>
+</div>
+{% endif %}
+
+<div class="columns">
+  <div>
+    <section class="card">
+      <h2>Original email</h2>
+      <div class="email-text">{{ email.original_email }}</div>
+    </section>
+
+    {% if email.ai_result %}
+    <section class="card">
+      <h2>What the AI found</h2>
+      <dl>
+        <dt>Category</dt><dd>{{ categories.get(email.ai_category, "Not set") }}</dd>
+        <dt>Sender</dt><dd>{{ result.sender_name or "Not stated" }}</dd>
+        <dt>Email</dt><dd>{{ result.sender_email or "Not stated" }}</dd>
+        <dt>Intent</dt><dd>{{ result.intent or "Not provided" }}</dd>
+        <dt>Details</dt>
+        <dd>{% if result.important_details %}<ul>{% for d in result.important_details %}<li>{{ d }}</li>{% endfor %}</ul>{% else %}None found{% endif %}</dd>
+        <dt>Quote</dt><dd>{{ result.evidence_quote or "Not provided" }}</dd>
+        <dt>Certainty</dt>
+        <dd>{{ (result.self_reported_certainty or "Not provided")|capitalize }}
+          <span class="muted">(the model's own opinion, not a measured probability)</span></dd>
+        <dt>Model</dt><dd>{{ email.ai_label }}</dd>
+      </dl>
+    </section>
+    {% endif %}
+  </div>
+
+  {% if email.ai_result %}
+  <form class="card" method="post" action="{{ url_for('pages.act', email_id=email.id, action='save') }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <h2>Reply</h2>
+    <label for="category">Category</label>
+    <select id="category" name="category" {{ "disabled" if not is_open }}>
+      <option value="">Choose a category</option>
+      {% for value, label in categories.items() %}
+      <option value="{{ value }}" {{ "selected" if value == email.final_category }}>{{ label }}</option>
+      {% endfor %}
+    </select>
+    <label for="reply">Draft</label>
+    <textarea id="reply" name="reply" rows="14" {{ "readonly" if not is_open }}>{{ email.final_reply or "" }}</textarea>
+    <div class="actions">
+      {% if is_open %}
+      <button class="primary" formaction="{{ url_for('pages.act', email_id=email.id, action='approve') }}">Approve draft</button>
+      <button>Save changes</button>
+      <button class="danger" formaction="{{ url_for('pages.act', email_id=email.id, action='reject') }}">Reject</button>
+      {% elif email.status in ("approved", "rejected") %}
+      {% if email.status == "approved" %}<button type="button" class="primary" id="copy-reply">Copy reply</button>{% endif %}
+      <button formaction="{{ url_for('pages.act', email_id=email.id, action='reopen') }}">Reopen</button>
+      {% endif %}
+    </div>
+    <p class="muted">This app never sends email. After approving, copy the reply into your email app.</p>
+  </form>
+  {% endif %}
+</div>
+{% endblock %}

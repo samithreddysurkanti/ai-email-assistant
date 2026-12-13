@@ -1,0 +1,9 @@
+# Web framework and form protection
+Flask>=3.1,<4
+Flask-WTF>=1.2,<2
+# Official OpenAI library
+openai>=2,<3
+# Reads settings from the .env file
+python-dotenv>=1.0,<2
+# Runs the automated tests
+pytest>=8,<10

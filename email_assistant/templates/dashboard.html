@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Creator inbox</h1>
+
+<form class="card" action="{{ url_for('pages.submit') }}" method="post" data-loading="Analyzing…">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <div class="row-between">
+    <label for="email_text">Paste a creator's email</label>
+    <button type="button" class="link" id="use-sample">Use a sample</button>
+  </div>
+  <textarea id="email_text" name="email_text" rows="8" required maxlength="{{ max_length }}"
+            placeholder="From: Name <name@example.com>">{{ draft_text }}</textarea>
+  <div class="row-between">
+    <span class="muted" id="counter"></span>
+    <button class="primary">Analyze email</button>
+  </div>
+</form>
+
+<div class="filters" role="group" aria-label="Filter by status">
+  <button type="button" class="filter" data-status="" aria-pressed="true">
+    <strong>{{ emails|length }}</strong> All
+  </button>
+  {% for status, label in statuses.items() if status != "processing" or counts[status] %}
+  <button type="button" class="filter" data-status="{{ status }}" aria-pressed="false">
+    <strong>{{ counts[status] }}</strong> {{ label }}
+  </button>
+  {% endfor %}
+</div>
+
+<div class="card table-card">
+  {% if emails %}
+  <table>
+    <thead><tr><th>Sender</th><th>Intent</th><th>Category</th><th>Status</th><th>Received</th></tr></thead>
+    <tbody>
+      {% for email in emails %}
+      {% set result = email.ai_result or {} %}
+      <tr data-status="{{ email.status }}">
+        <td><a href="{{ url_for('pages.detail', email_id=email.id) }}">
+          {{ result.sender_name or result.sender_email or "Unknown sender" }}</a></td>
+        <td>{{ result.intent or email.original_email|truncate(90) }}</td>
+        <td>{{ categories.get(email.final_category, "Not set") }}</td>
+        <td><span class="badge {{ email.status }}">{{ statuses[email.status] }}</span></td>
+        <td class="nowrap"><time datetime="{{ email.created_at }}">{{ email.created_at[:10] }}</time></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  <p class="empty" id="no-matches" hidden>No emails with this status.</p>
+  {% else %}
+  <p class="empty">No emails yet. Paste one above to get started.</p>
+  {% endif %}
+</div>
+{% endblock %}
