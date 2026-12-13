@@ -4,9 +4,35 @@ A Flask app that helps a marketing team handle replies from content creators. Pa
 OpenAI model classifies it, extracts the key facts and drafts a reply. A human reviews every draft.
 **The app never sends email.**
 
+![Dashboard listing processed emails and their statuses](docs/images/dashboard.png)
+
+## Project status
+
+The full workflow runs in demo mode, which uses keyword rules instead of AI. The OpenAI integration is
+written and tested against a fake client, but **it has not been run with a live API key yet**.
+
+## Features
+
+- Sorts emails into five categories: interested, not interested, pricing inquiry, collaboration
+  request and general inquiry
+- Extracts the sender, intent and important details as structured JSON
+- Validates every field of the AI's answer and retries unreadable JSON once
+- Flags risky results for review, with a plain-English reason for each flag
+- Blocks approval while a reply still has blanks such as `[ADD BUDGET]`
+- Stores emails, AI suggestions and human edits in SQLite
+- Measures accuracy, invalid JSON rate and human review rate on a labeled dataset
+
+![An email flagged for review because the reply has a blank to fill in](docs/images/review.png)
+
+**Built with:** Python, Flask, OpenAI API, SQLite, HTML, CSS, JavaScript and pytest
+
 ## Run it (Windows PowerShell)
 
+Requires Python 3.10 or newer (developed on 3.13).
+
 ```powershell
+git clone https://github.com/samithreddysurkanti/ai-email-assistant.git
+cd ai-email-assistant
 python -m venv .venv
 .venv\Scripts\Activate.ps1
 pip install -r requirements.txt
@@ -25,14 +51,16 @@ Restart the app after changing `.env`.
 
 ## How it works
 
-```
-Browser -> routes.py -> service.py -> ai_client.py -> OpenAI
-                            |              | JSON text
-                            |         validation.py    Is the answer usable?
-                            |              |
-                            |         review.py        Should a human look closer?
-                            v
-                        database.py -> SQLite
+```mermaid
+flowchart TD
+    A[Browser] -->|pasted email| B[routes.py]
+    B --> C[service.py: runs the workflow]
+    C -->|save the email| G[(SQLite via database.py)]
+    C -->|analyze| D[ai_client.py: OpenAI or demo rules]
+    D -->|JSON text| E[validation.py: is the answer usable?]
+    E --> F[review.py: should a human look closer?]
+    F -->|save the result| G
+    G --> H[Human edits, approves or rejects]
 ```
 
 | File | Purpose |
@@ -77,9 +105,27 @@ version are stored separately.
 
 The dataset has 25 short, fictional emails, 5 per category. Results show up on the Quality page.
 
+| Classifier | Accuracy | Invalid JSON | Human review |
+| --- | --- | --- | --- |
+| Demo keyword rules (baseline, not AI) | 48% (12/25) | 0% (0/25) | 88% (22/25) |
+| OpenAI model | Not measured yet | Not measured yet | Not measured yet |
+
 ## Limitations
 
 - 25 synthetic emails is too few to predict performance on real ones.
 - The review rules miss some mistakes, such as a wrong category reported with high certainty.
+- Emails that fail AI processing can be retried, but not yet answered by hand in the app.
 - There is no login. Run it only on your own computer.
 - Pasted emails are sent to OpenAI and stored unencrypted in `instance/emails.db`.
+
+## Next steps
+
+1. Run the evaluation with a live OpenAI model and compare it with the baseline.
+2. Improve the prompt based on the mistakes it makes.
+3. Let users write a reply by hand when AI processing fails.
+4. Test on real, anonymized emails.
+
+## How AI was used to build this
+
+The code, tests, dataset and documentation were generated with Claude Code from the project
+requirements.
